@@ -5,69 +5,131 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Download 24X Connect</title>
   <style>
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f6f7f9; color: #1d2024; }
-    main { max-width: 640px; margin: 48px auto; padding: 0 20px; }
-    h1 { font-size: 26px; margin: 0 0 6px; }
-    p.lead { color: #5b6270; margin: 0 0 28px; }
-    .card { background: #fff; border: 1px solid #dfe3e8; border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .card h2 { font-size: 17px; margin: 0 0 4px; }
-    .card small { color: #5b6270; font-size: 13px; line-height: 1.4; }
-    a.btn { background: #1f7a55; color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; white-space: nowrap; font-size: 14px; }
-    a.btn:hover { background: #17603f; }
-    .note { margin-top: 26px; font-size: 13px; color: #5b6270; line-height: 1.6; }
-    code { background: #eceff3; padding: 1px 5px; border-radius: 4px; }
+    :root {
+      --ink: #111111;
+      --ink-2: #3c3c3c;
+      --muted: #6b6b6b;
+      --line: #e6e6e6;
+      --paper: #ffffff;
+      --soft: #f7f7f5;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--paper); color: var(--ink); }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    .page { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; border-bottom: 1px solid var(--line);
+    }
+    .wordmark { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+    .version { font-size: 13px; color: var(--muted); }
+
+    .hero { padding: 96px 0 72px; }
+    .eyebrow { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+    h1 {
+      font-size: clamp(40px, 6vw, 56px); font-weight: 650; line-height: 1.05;
+      letter-spacing: -.035em; margin: 0 0 20px; max-width: 680px;
+    }
+    .lead { font-size: 18px; color: var(--ink-2); margin: 0; max-width: 560px; }
+
+    .downloads { border-top: 1px solid var(--line); }
+    .row {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px;
+      padding: 28px 0; border-bottom: 1px solid var(--line);
+    }
+    .row h2 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 4px; }
+    .row p { margin: 0; color: var(--muted); font-size: 15px; }
+    .meta { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .btn {
+      display: inline-block; text-decoration: none; white-space: nowrap;
+      background: var(--ink); color: #fff; font-size: 15px; font-weight: 550;
+      padding: 12px 20px; border-radius: 999px; transition: background .15s ease;
+    }
+    .btn:hover { background: #333; }
+    .btn.secondary { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+    .btn.secondary:hover { background: var(--soft); }
+
+    .notes { padding: 72px 0 40px; display: grid; gap: 40px; grid-template-columns: repeat(3, 1fr); }
+    .notes h3 { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+    .notes p { margin: 0; font-size: 15px; color: var(--muted); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: var(--soft); padding: 2px 6px; border-radius: 6px; }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 720px) {
+      .hero { padding: 56px 0 48px; }
+      .row { grid-template-columns: 1fr; gap: 16px; }
+      .btn { width: 100%; text-align: center; }
+      .notes { grid-template-columns: 1fr; gap: 28px; padding-top: 56px; }
+    }
   </style>
 </head>
 <body>
-<main>
-  <h1>Download 24X Connect</h1>
-  <p class="lead">Desktop app for the 24X Connect workspace. Pick your system.</p>
+<div class="page">
+  <header>
+    <span class="wordmark">24X Connect</span>
+    <span class="version">Desktop 0.1.0</span>
+  </header>
 
-  <div class="card">
-    <div>
-      <h2>macOS (Intel and Apple Silicon)</h2>
-      <small>Works on Intel Macs and on M1 or newer Macs. Open the .dmg and drag the app into Applications.</small>
+  <section class="hero">
+    <p class="eyebrow">Desktop app</p>
+    <h1>24X Connect, in its own window.</h1>
+    <p class="lead">Messages, calls and notifications for your team, from a native app on Mac, Windows and Linux.</p>
+  </section>
+
+  <section class="downloads" aria-label="Downloads">
+    <div class="row">
+      <div>
+        <h2>macOS</h2>
+        <p>Apple Silicon and Intel.</p>
+        <div class="meta">Disk image · 180 MB</div>
+      </div>
+      <a class="btn" href="24X%20Connect-0.1.0-universal.dmg" download>Download for Mac</a>
     </div>
-    <a class="btn" href="24X%20Connect-0.1.0-universal.dmg" download>Download .dmg</a>
-  </div>
 
-  <div class="card">
-    <div>
-      <h2>Windows (installer)</h2>
-      <small>Runs the setup wizard and installs the app for your user account.</small>
+    <div class="row">
+      <div>
+        <h2>Windows</h2>
+        <p>64-bit installer. No administrator rights needed.</p>
+        <div class="meta">Setup · 82 MB</div>
+      </div>
+      <a class="btn" href="24X%20Connect%20Setup%200.1.0.exe" download>Download for Windows</a>
     </div>
-    <a class="btn" href="24X%20Connect%20Setup%200.1.0.exe" download>Download Setup .exe</a>
-  </div>
 
-  <div class="card">
-    <div>
-      <h2>Linux (AppImage, 64-bit Intel/AMD)</h2>
-      <small>For most Linux PCs. Make the file executable (<code>chmod +x</code>), then run it.</small>
+    <div class="row">
+      <div>
+        <h2>Linux</h2>
+        <p>64-bit AppImage, or a .deb for Debian and Ubuntu.</p>
+        <div class="meta">AppImage · 108 MB</div>
+      </div>
+      <a class="btn secondary" href="24X%20Connect-0.1.0.AppImage" download>Download AppImage</a>
     </div>
-    <a class="btn" href="24X%20Connect-0.1.0.AppImage" download>Download AppImage</a>
-  </div>
+  </section>
 
-  <div class="card">
+  <section class="notes" aria-label="Before you open it">
     <div>
-      <h2>Linux (Debian or Ubuntu, 64-bit)</h2>
-      <small>Install with your package manager, for example <code>sudo apt install ./24x-connect-desktop_0.1.0_amd64.deb</code>.</small>
+      <h3>Mac</h3>
+      <p>The first time, right-click the app and choose Open.</p>
     </div>
-    <a class="btn" href="24x-connect-desktop_0.1.0_amd64.deb" download>Download .deb</a>
-  </div>
-
-  <div class="card">
     <div>
-      <h2>Linux (AppImage, ARM64)</h2>
-      <small>For ARM64 Linux machines (for example, Raspberry Pi 5 or Linux on Apple Silicon).</small>
+      <h3>Windows</h3>
+      <p>If SmartScreen appears, choose More info, then Run anyway.</p>
     </div>
-    <a class="btn" href="24X%20Connect-0.1.0-arm64.AppImage" download>Download AppImage</a>
-  </div>
+    <div>
+      <h3>Linux</h3>
+      <p>Run <code>chmod +x</code> on the AppImage. For the .deb, use <code>sudo apt install ./file.deb</code>.</p>
+    </div>
+  </section>
 
-  <p class="note">
-    <strong>First launch:</strong> the app is not signed yet, so your system shows a warning.
-    On macOS, right-click the app and choose <em>Open</em>. On Windows, choose <em>More info</em>, then <em>Run anyway</em>.
-    The app needs an internet connection and signs in to your 24X Connect workspace.
-  </p>
-</main>
+  <footer>
+    <span>Needs an internet connection and a 24X Connect account.</span>
+    <span>© 24X Connect</span>
+  </footer>
+</div>
 </body>
 </html>
