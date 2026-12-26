@@ -1,135 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Download 24X Connect</title>
-  <style>
-    :root {
-      --ink: #111111;
-      --ink-2: #3c3c3c;
-      --muted: #6b6b6b;
-      --line: #e6e6e6;
-      --paper: #ffffff;
-      --soft: #f7f7f5;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; background: var(--paper); color: var(--ink); }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.5;
-    }
-    .page { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>24X Connect for desktop</title>
+<meta name="description" content="Download the 24X Connect desktop app for macOS, Windows and Linux." />
+<style>
+  :root{--bg:#fafaf9;--surface:#ffffff;--ink:#0a0a0a;--ink2:#404040;--muted:#737373;--line:#e5e5e5;--soft:#f4f4f2}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  a{color:inherit}
 
-    header {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 64px; border-bottom: 1px solid var(--line);
-    }
-    .wordmark { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
-    .version { font-size: 13px; color: var(--muted); }
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px;border-bottom:1px solid var(--line);background:var(--bg)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.01em;text-decoration:none}
+  .mark{width:22px;height:22px;border-radius:6px;background:var(--ink);position:relative}
+  .mark::after{content:"";position:absolute;left:6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--bg)}
+  .navlinks{display:flex;gap:24px;font-size:14px;color:var(--ink2)}
+  .navlinks a{text-decoration:none}
+  .navlinks a:hover{color:var(--ink)}
 
-    .hero { padding: 96px 0 72px; }
-    .eyebrow { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
-    h1 {
-      font-size: clamp(40px, 6vw, 56px); font-weight: 650; line-height: 1.05;
-      letter-spacing: -.035em; margin: 0 0 20px; max-width: 680px;
-    }
-    .lead { font-size: 18px; color: var(--ink-2); margin: 0; max-width: 560px; }
+  .hero{padding:88px 0 56px}
+  .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 10px}
+  .pill i{width:6px;height:6px;border-radius:50%;background:#16a34a}
+  h1{font-size:clamp(36px,5.4vw,52px);font-weight:650;line-height:1.06;letter-spacing:-.035em;margin:22px 0 18px;max-width:700px}
+  .lead{font-size:18px;color:var(--ink2);max-width:600px;margin:0}
 
-    .downloads { border-top: 1px solid var(--line); }
-    .row {
-      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px;
-      padding: 28px 0; border-bottom: 1px solid var(--line);
-    }
-    .row h2 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 4px; }
-    .row p { margin: 0; color: var(--muted); font-size: 15px; }
-    .meta { font-size: 13px; color: var(--muted); margin-top: 8px; }
-    .btn {
-      display: inline-block; text-decoration: none; white-space: nowrap;
-      background: var(--ink); color: #fff; font-size: 15px; font-weight: 550;
-      padding: 12px 20px; border-radius: 999px; transition: background .15s ease;
-    }
-    .btn:hover { background: #333; }
-    .btn.secondary { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-    .btn.secondary:hover { background: var(--soft); }
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s ease,box-shadow .2s ease}
+  .card.recommended{border-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+  .tag{font-size:12px;color:var(--muted);height:18px}
+  .card.recommended .tag{color:var(--ink);font-weight:550}
+  .card h2{font-size:20px;font-weight:600;letter-spacing:-.015em;margin:4px 0 0}
+  .card .desc{font-size:14.5px;color:var(--muted);margin:0 0 18px;min-height:44px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:15px;font-weight:550;padding:12px 18px;border-radius:10px;background:var(--soft);color:var(--ink);border:1px solid var(--line);transition:background .15s ease}
+  .btn:hover{background:#ebebe8}
+  .card.recommended .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .card.recommended .btn:hover{background:#262626}
+  .meta{margin-top:14px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
 
-    .notes { padding: 72px 0 40px; display: grid; gap: 40px; grid-template-columns: repeat(3, 1fr); }
-    .notes h3 { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
-    .notes p { margin: 0; font-size: 15px; color: var(--muted); }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: var(--soft); padding: 2px 6px; border-radius: 6px; }
+  section.block{padding:72px 0 0}
+  .label{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:0 0 14px}
+  h3{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0 0 28px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .step b{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+  .step p{margin:0;font-size:14.5px;color:var(--ink2)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:var(--soft);padding:2px 6px;border-radius:6px}
 
-    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .sums{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px}
+  .sums th,.sums td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+  .sums tr:last-child td{border-bottom:none}
+  .sums th{font-size:12px;font-weight:550;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;background:var(--soft)}
+  .sums td.hash{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--ink2);word-break:break-all}
+  .note{font-size:13.5px;color:var(--muted);margin:14px 2px 0}
 
-    @media (max-width: 720px) {
-      .hero { padding: 56px 0 48px; }
-      .row { grid-template-columns: 1fr; gap: 16px; }
-      .btn { width: 100%; text-align: center; }
-      .notes { grid-template-columns: 1fr; gap: 28px; padding-top: 56px; }
-    }
-  </style>
+  footer{margin-top:88px;padding:28px 0 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+
+  @media (max-width:860px){
+    .cards,.steps{grid-template-columns:1fr}
+    .hero{padding:56px 0 40px}
+    .navlinks a.hide-sm{display:none}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 20px}
+    .sums thead{display:none}
+    .sums,.sums tbody,.sums tr,.sums td{display:block;width:100%}
+    .sums tr{border-bottom:1px solid var(--line);padding:14px 18px}
+    .sums tr:last-child{border-bottom:none}
+    .sums td{border:none;padding:4px 0}
+    .sums td.hash{font-size:11.5px}
+  }
+</style>
 </head>
 <body>
-<div class="page">
-  <header>
-    <span class="wordmark">24X Connect</span>
-    <span class="version">Desktop 0.1.0</span>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><span class="mark" aria-hidden="true"></span>24X Connect</a>
+    <div class="navlinks">
+      <a class="hide-sm" href="https://github.com/ajaykumarguptaa/24x-connect-downloads/releases/tag/v0.1.0">Release notes</a>
+      <a href="#checksums">Checksums</a>
+      <a href="#install">Install</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="pill"><i></i>Version 0.1.0 is available</span>
+    <h1>24X Connect for your desktop.</h1>
+    <p class="lead">Messages, huddles and notifications in a dedicated window. Runs on macOS, Windows and Linux, and signs in with your existing workspace account.</p>
+
+    <div class="cards">
+      <div class="card" data-os="mac">
+        <span class="tag" data-tag="mac">macOS</span>
+        <h2>Mac</h2>
+        <p class="desc">Universal build for Apple Silicon and Intel Macs. macOS 11 or later.</p>
+        <a class="btn" href="https://github.com/ajaykumarguptaa/24x-connect-downloads/releases/download/v0.1.0/24X-Connect-0.1.0-universal.dmg">Download for Mac</a>
+        <div class="meta"><span>.dmg</span><span>180 MB</span></div>
+      </div>
+      <div class="card" data-os="win">
+        <span class="tag" data-tag="win">Windows</span>
+        <h2>Windows</h2>
+        <p class="desc">64-bit installer for Windows 10 and 11. No administrator rights needed.</p>
+        <a class="btn" href="https://github.com/ajaykumarguptaa/24x-connect-downloads/releases/download/v0.1.0/24X-Connect-Setup-0.1.0.exe">Download for Windows</a>
+        <div class="meta"><span>.exe</span><span>82 MB</span></div>
+      </div>
+      <div class="card" data-os="linux">
+        <span class="tag" data-tag="linux">Linux</span>
+        <h2>Linux</h2>
+        <p class="desc">64-bit AppImage. Runs on most distributions without installation.</p>
+        <a class="btn" href="https://github.com/ajaykumarguptaa/24x-connect-downloads/releases/download/v0.1.0/24X-Connect-0.1.0.AppImage">Download AppImage</a>
+        <div class="meta"><span>.AppImage</span><span>108 MB</span></div>
+      </div>
+    </div>
   </header>
 
-  <section class="hero">
-    <p class="eyebrow">Desktop app</p>
-    <h1>24X Connect, in its own window.</h1>
-    <p class="lead">Messages, calls and notifications for your team, from a native app on Mac, Windows and Linux.</p>
-  </section>
-
-  <section class="downloads" aria-label="Downloads">
-    <div class="row">
-      <div>
-        <h2>macOS</h2>
-        <p>Apple Silicon and Intel.</p>
-        <div class="meta">Disk image · 180 MB</div>
+  <section class="block" id="install">
+    <p class="label">First launch</p>
+    <h3>Open it once, then sign in.</h3>
+    <div class="steps">
+      <div class="step">
+        <b>macOS</b>
+        <p>Open the .dmg and drag the app into Applications. The first time, right-click the app and choose <code>Open</code>.</p>
       </div>
-      <a class="btn" href="https://github.com/ajaykumarguptaa/24x-connect-downloads/releases/download/v0.1.0/24X-Connect-0.1.0-universal.dmg" download>Download for Mac</a>
-    </div>
-
-    <div class="row">
-      <div>
-        <h2>Windows</h2>
-        <p>64-bit installer. No administrator rights needed.</p>
-        <div class="meta">Setup · 82 MB</div>
+      <div class="step">
+        <b>Windows</b>
+        <p>Run the installer. If SmartScreen appears, choose <code>More info</code>, then <code>Run anyway</code>.</p>
       </div>
-      <a class="btn" href="https://github.com/ajaykumarguptaa/24x-connect-downloads/releases/download/v0.1.0/24X-Connect-Setup-0.1.0.exe" download>Download for Windows</a>
-    </div>
-
-    <div class="row">
-      <div>
-        <h2>Linux</h2>
-        <p>64-bit AppImage, or a .deb for Debian and Ubuntu.</p>
-        <div class="meta">AppImage · 108 MB</div>
+      <div class="step">
+        <b>Linux</b>
+        <p>Run <code>chmod +x</code> on the AppImage, then open it. For Debian or Ubuntu, use the .deb from the release page.</p>
       </div>
-      <a class="btn secondary" href="https://github.com/ajaykumarguptaa/24x-connect-downloads/releases/download/v0.1.0/24X-Connect-0.1.0.AppImage" download>Download AppImage</a>
     </div>
   </section>
 
-  <section class="notes" aria-label="Before you open it">
-    <div>
-      <h3>Mac</h3>
-      <p>The first time, right-click the app and choose Open.</p>
-    </div>
-    <div>
-      <h3>Windows</h3>
-      <p>If SmartScreen appears, choose More info, then Run anyway.</p>
-    </div>
-    <div>
-      <h3>Linux</h3>
-      <p>Run <code>chmod +x</code> on the AppImage. For the .deb, use <code>sudo apt install ./file.deb</code>.</p>
-    </div>
+  <section class="block" id="checksums">
+    <p class="label">Verify your download</p>
+    <h3>SHA-256 checksums</h3>
+    <table class="sums">
+      <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
+      <tbody>
+        <tr><td>24X-Connect-0.1.0-universal.dmg</td><td class="hash">928bc9f8eafb79c812e9ec0bdef71436b2cb3efb186cc5f822c4923b95cbaa53</td></tr>
+        <tr><td>24X-Connect-Setup-0.1.0.exe</td><td class="hash">46cce65749c2ae5dee1edfc2c243965bbdefdedb1c78691ac13ed6f7c9042749</td></tr>
+        <tr><td>24X-Connect-0.1.0.AppImage</td><td class="hash">34ae66702ada8862e012ff248e034ff4dd5c55c1a5b56885c215e588e9b7914c</td></tr>
+      </tbody>
+    </table>
+    <p class="note">The builds are not yet code-signed, so your operating system will show a warning on first launch. The checksums confirm the file is the one published here.</p>
   </section>
 
   <footer>
-    <span>Needs an internet connection and a 24X Connect account.</span>
+    <span>Requires an internet connection and a 24X Connect account.</span>
     <span>© 24X Connect</span>
   </footer>
 </div>
+
+<script>
+  (function () {
+    var ua = navigator.userAgent || "";
+    var os = /Macintosh|Mac OS X/.test(ua) ? "mac" : /Windows/.test(ua) ? "win" : /Linux|X11/.test(ua) && !/Android/.test(ua) ? "linux" : "";
+    if (!os) return;
+    var card = document.querySelector('.card[data-os="' + os + '"]');
+    var tag = document.querySelector('[data-tag="' + os + '"]');
+    if (card) card.classList.add("recommended");
+    if (tag) tag.textContent = "Recommended for this device";
+  })();
+</script>
 </body>
 </html>
